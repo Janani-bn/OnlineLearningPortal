@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Learning Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Learning Portal</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link">My Courses</a>
+                <span id="userNameDisplay" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="loadingMessage" class="loading">Loading course details...</div>
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <div id="courseContent" style="display: none;">
+            <div class="breadcrumb">
+                <a href="index.html">Courses</a> / <span id="courseTitle"></span>
+            </div>
+
+            <div class="course-detail-header">
+                <div>
+                    <h1 id="courseTitleMain"></h1>
+                    <p id="courseDescription" class="course-detail-description"></p>
+                </div>
+                <button id="enrollBtn" class="btn btn-primary btn-large">Enroll in Course</button>
+            </div>
+
+            <div class="course-info-row">
+                <div class="course-info-item">
+                    <strong>Instructor:</strong>
+                    <span id="courseInstructor"></span>
+                </div>
+                <div class="course-info-item">
+                    <strong>Duration:</strong>
+                    <span id="courseDuration"></span>
+                </div>
+                <div class="course-info-item">
+                    <strong>Total Lessons:</strong>
+                    <span id="totalLessons"></span>
+                </div>
+            </div>
+
+            <h2>Course Lessons</h2>
+            <div id="lessonsContainer" class="lessons-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('userNameDisplay').textContent = `Hello, ${user.name}`;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('id');
+
+        if (!courseId) {
+            window.location.href = 'index.html';
+        }
+
+        async function loadCourseDetails() {
+            const loadingDiv = document.getElementById('loadingMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            const contentDiv = document.getElementById('courseContent');
+
+            try {
+                const response = await fetch(`${API_URL}/courses/${courseId}`, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to load course details');
+                }
+
+                const data = await response.json();
+                const course = data.course;
+
+                loadingDiv.style.display = 'none';
+                contentDiv.style.display = 'block';
+
+                document.getElementById('courseTitle').textContent = course.title;
+                document.getElementById('courseTitleMain').textContent = course.title;
+                document.getElementById('courseDescription').textContent = course.description;
+                document.getElementById('courseInstructor').textContent = course.instructor;
+                document.getElementById('courseDuration').textContent = course.duration;
+                document.getElementById('totalLessons').textContent = course.lessons.length;
+
+                const lessonsContainer = document.getElementById('lessonsContainer');
+                lessonsContainer.innerHTML = course.lessons.map(lesson => `
+                    <div class="lesson-item">
+                        <div class="lesson-number">${lesson.lesson_order}</div>
+                        <div class="lesson-content">
+                            <h3>${escapeHtml(lesson.title)}</h3>
+                            <p>${escapeHtml(lesson.content.substring(0, 100))}...</p>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                errorDiv.textContent = 'Failed to load course details. Please try again.';
+            }
+        }
+
+        document.getElementById('enrollBtn').addEventListener('click', async () => {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            const enrollBtn = document.getElementById('enrollBtn');
+
+            errorDiv.textContent = '';
+            successDiv.textContent = '';
+
+            enrollBtn.disabled = true;
+            enrollBtn.textContent = 'Enrolling...';
+
+            try {
+                const response = await fetch(`${API_URL}/courses/${courseId}/enroll`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    successDiv.textContent = 'Successfully enrolled! Redirecting to your courses...';
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to enroll';
+                    enrollBtn.disabled = false;
+                    enrollBtn.textContent = 'Enroll in Course';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error. Please try again.';
+                enrollBtn.disabled = false;
+                enrollBtn.textContent = 'Enroll in Course';
+            }
+        });
+
+        loadCourseDetails();
+    </script>
+</body>
+</html>

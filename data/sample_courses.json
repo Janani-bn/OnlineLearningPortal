@@ -1,0 +1,204 @@
+{
+  "courses": [
+    {
+      "title": "Introduction to Python Programming",
+      "description": "Learn Python from scratch. This comprehensive course covers variables, data types, control structures, functions, and object-oriented programming. Perfect for beginners.",
+      "instructor": "Dr. Sarah Johnson",
+      "duration": "8 weeks",
+      "lessons": [
+        {
+          "title": "Getting Started with Python",
+          "content": "Welcome to Python programming! In this lesson, you'll learn:\n\n- What is Python and why learn it?\n- Installing Python on your computer\n- Writing your first Python program\n- Understanding the Python REPL\n\nVideo: https://www.youtube.com/watch?v=example1\n\nTry writing a simple 'Hello, World!' program and experiment with basic print statements.",
+          "lesson_order": 1
+        },
+        {
+          "title": "Variables and Data Types",
+          "content": "Understanding data storage in Python:\n\n- Variables and naming conventions\n- Strings, integers, and floats\n- Boolean values\n- Type conversion\n\nPractice Exercise:\nCreate variables for your name, age, and whether you like programming. Print them all in a formatted sentence.",
+          "lesson_order": 2
+        },
+        {
+          "title": "Control Flow: If Statements",
+          "content": "Making decisions in your code:\n\n- If, elif, and else statements\n- Comparison operators\n- Logical operators (and, or, not)\n- Nested conditions\n\nVideo: https://www.youtube.com/watch?v=example2\n\nChallenge: Create a simple grade calculator that takes a score and returns a letter grade.",
+          "lesson_order": 3
+        },
+        {
+          "title": "Loops and Iteration",
+          "content": "Repeating code efficiently:\n\n- For loops and the range() function\n- While loops\n- Break and continue statements\n- Loop control best practices\n\nTry creating a program that prints all even numbers from 1 to 100.",
+          "lesson_order": 4
+        },
+        {
+          "title": "Functions and Modules",
+          "content": "Organizing your code:\n\n- Defining functions with def\n- Parameters and return values\n- Scope and global variables\n- Importing and using modules\n\nVideo: https://www.youtube.com/watch?v=example3\n\nCreate reusable functions for common tasks like calculating area or converting temperatures.",
+          "lesson_order": 5
+        },
+        {
+          "title": "Lists and Data Structures",
+          "content": "Working with collections of data:\n\n- Creating and accessing lists\n- List methods (append, remove, sort)\n- List comprehensions\n- Tuples and dictionaries\n\nPractice building a contact list application using dictionaries.",
+          "lesson_order": 6
+        }
+      ]
+    },
+    {
+      "title": "Web Development Fundamentals",
+      "description": "Master the basics of web development including HTML, CSS, and JavaScript. Build responsive websites from scratch and understand how the web works.",
+      "instructor": "Prof. Michael Chen",
+      "duration": "10 weeks",
+      "lessons": [
+        {
+          "title": "Introduction to HTML",
+          "content": "Building the structure of web pages:\n\n- HTML document structure\n- Common HTML tags (headings, paragraphs, links)\n- Lists and tables\n- Forms and input elements\n\nVideo: https://www.youtube.com/watch?v=example4\n\nCreate a simple personal webpage with your bio, interests, and contact information.",
+          "lesson_order": 1
+        },
+        {
+          "title": "CSS Basics and Styling",
+          "content": "Making your websites beautiful:\n\n- CSS syntax and selectors\n- Colors, fonts, and text styling\n- Box model (margin, padding, border)\n- Display and positioning\n\nStyle your personal webpage with colors, fonts, and layout improvements.",
+          "lesson_order": 2
+        },
+        {
+          "title": "Responsive Design with CSS",
+          "content": "Creating mobile-friendly websites:\n\n- Flexbox layout\n- CSS Grid\n- Media queries\n- Mobile-first design principles\n\nVideo: https://www.youtube.com/watch?v=example5\n\nMake your webpage look great on all screen sizes.",
+          "lesson_order": 3
+        },
+        {
+          "title": "JavaScript Fundamentals",
+          "content": "Adding interactivity to your pages:\n\n- JavaScript basics and syntax\n- Variables and data types\n- Functions and events\n- DOM manipulation\n\nCreate an interactive button that changes content when clicked.",
+          "lesson_order": 4
+        },
+        {
+          "title": "JavaScript and the DOM",
+          "content": "Dynamic web pages:\n\n- Selecting elements\n- Changing styles and content\n- Event listeners\n- Form validation\n\nVideo: https://www.youtube.com/watch?v=example6\n\nBuild a simple calculator or to-do list application.",
+          "lesson_order": 5
+        },
+        {
+          "title": "Introduction to Web APIs",
+          "content": "Connecting to external data:\n\n- What are APIs?\n- Fetch API basics\n- Working with JSON\n- Displaying API data\n\nCreate a weather app that fetches real-time weather data.",
+          "lesson_order": 6
+        },
+        {
+          "title": "Project: Build Your Portfolio",
+          "content": "Final project combining all skills:\n\n- Planning your portfolio site\n- Implementing responsive design\n- Adding interactive elements\n- Best practices and optimization\n\nCreate a complete portfolio website showcasing your work and skills.",
+          "lesson_order": 7
+        }
+      ]
+    },
+    {
+      "title": "Database Design and SQL",
+      "description": "Learn how to design efficient databases and write powerful SQL queries. Covers relational database concepts, normalization, and advanced query techniques.",
+      "instructor": "Emma Rodriguez",
+      "duration": "6 weeks",
+      "lessons": [
+        {
+          "title": "Introduction to Databases",
+          "content": "Understanding data storage:\n\n- What are databases?\n- Relational vs. non-relational databases\n- Database Management Systems (DBMS)\n- When to use SQL databases\n\nVideo: https://www.youtube.com/watch?v=example7\n\nLearn about real-world database applications.",
+          "lesson_order": 1
+        },
+        {
+          "title": "SQL Basics: SELECT Queries",
+          "content": "Retrieving data from databases:\n\n- SELECT statement syntax\n- WHERE clause and filtering\n- ORDER BY and sorting\n- LIMIT and pagination\n\nPractice writing queries to find specific records in a sample database.",
+          "lesson_order": 2
+        },
+        {
+          "title": "Joining Tables",
+          "content": "Combining data from multiple tables:\n\n- INNER JOIN\n- LEFT JOIN and RIGHT JOIN\n- Multiple joins\n- Join performance considerations\n\nVideo: https://www.youtube.com/watch?v=example8\n\nWrite queries that combine customer and order data.",
+          "lesson_order": 3
+        },
+        {
+          "title": "Data Manipulation: INSERT, UPDATE, DELETE",
+          "content": "Modifying database records:\n\n- INSERT statements\n- UPDATE with conditions\n- DELETE safely\n- Transaction basics\n\nPractice adding, modifying, and removing records responsibly.",
+          "lesson_order": 4
+        },
+        {
+          "title": "Database Design and Normalization",
+          "content": "Creating efficient database structures:\n\n- Primary and foreign keys\n- Normalization forms (1NF, 2NF, 3NF)\n- Relationships (one-to-many, many-to-many)\n- Schema design best practices\n\nDesign a database schema for a small e-commerce application.",
+          "lesson_order": 5
+        }
+      ]
+    },
+    {
+      "title": "Introduction to Machine Learning",
+      "description": "Explore the fundamentals of machine learning and artificial intelligence. Learn about different algorithms, model training, and practical applications.",
+      "instructor": "Dr. James Wilson",
+      "duration": "12 weeks",
+      "lessons": [
+        {
+          "title": "What is Machine Learning?",
+          "content": "Understanding AI and ML:\n\n- Defining machine learning\n- Types of ML: supervised, unsupervised, reinforcement\n- Real-world applications\n- ML workflow overview\n\nVideo: https://www.youtube.com/watch?v=example9\n\nExplore examples of ML in everyday life.",
+          "lesson_order": 1
+        },
+        {
+          "title": "Python for Data Science",
+          "content": "Essential tools and libraries:\n\n- NumPy for numerical computing\n- Pandas for data manipulation\n- Matplotlib for visualization\n- Jupyter notebooks\n\nSet up your data science environment and explore sample datasets.",
+          "lesson_order": 2
+        },
+        {
+          "title": "Data Preprocessing",
+          "content": "Preparing data for ML:\n\n- Handling missing values\n- Feature scaling and normalization\n- Encoding categorical variables\n- Train-test split\n\nVideo: https://www.youtube.com/watch?v=example10\n\nClean and prepare a real dataset for modeling.",
+          "lesson_order": 3
+        },
+        {
+          "title": "Linear Regression",
+          "content": "Your first ML algorithm:\n\n- Understanding regression\n- Training a linear model\n- Making predictions\n- Evaluating model performance\n\nBuild a model to predict house prices based on features.",
+          "lesson_order": 4
+        },
+        {
+          "title": "Classification Algorithms",
+          "content": "Categorizing data:\n\n- Logistic regression\n- Decision trees\n- Model evaluation metrics\n- Confusion matrix\n\nVideo: https://www.youtube.com/watch?v=example11\n\nCreate a classifier to predict whether emails are spam.",
+          "lesson_order": 5
+        },
+        {
+          "title": "Introduction to Neural Networks",
+          "content": "Deep learning basics:\n\n- Neural network architecture\n- Activation functions\n- Backpropagation\n- Training deep models\n\nUnderstand how neural networks learn from data.",
+          "lesson_order": 6
+        },
+        {
+          "title": "Project: Build Your First ML Model",
+          "content": "End-to-end ML project:\n\n- Problem definition\n- Data collection and preprocessing\n- Model selection and training\n- Evaluation and deployment\n\nComplete a full machine learning project from start to finish.",
+          "lesson_order": 7
+        },
+        {
+          "title": "Ethics in AI and ML",
+          "content": "Responsible AI development:\n\n- Bias in machine learning\n- Privacy considerations\n- Transparency and explainability\n- Future of AI ethics\n\nVideo: https://www.youtube.com/watch?v=example12\n\nDiscuss real-world ethical challenges in AI.",
+          "lesson_order": 8
+        }
+      ]
+    },
+    {
+      "title": "Mobile App Development with React Native",
+      "description": "Create cross-platform mobile applications for iOS and Android using React Native. Learn modern app development practices and deploy to app stores.",
+      "instructor": "Alex Kim",
+      "duration": "10 weeks",
+      "lessons": [
+        {
+          "title": "Introduction to React Native",
+          "content": "Getting started with mobile development:\n\n- What is React Native?\n- Setting up development environment\n- Expo vs. React Native CLI\n- Your first mobile app\n\nVideo: https://www.youtube.com/watch?v=example13\n\nCreate a 'Hello World' mobile application.",
+          "lesson_order": 1
+        },
+        {
+          "title": "React Native Components",
+          "content": "Building mobile interfaces:\n\n- View, Text, and Image components\n- TouchableOpacity and buttons\n- ScrollView and FlatList\n- StyleSheet and styling\n\nBuild a contact list UI with multiple components.",
+          "lesson_order": 2
+        },
+        {
+          "title": "Navigation in React Native",
+          "content": "Moving between screens:\n\n- React Navigation library\n- Stack navigator\n- Tab navigator\n- Passing data between screens\n\nVideo: https://www.youtube.com/watch?v=example14\n\nCreate a multi-screen app with navigation.",
+          "lesson_order": 3
+        },
+        {
+          "title": "State Management and Hooks",
+          "content": "Managing app data:\n\n- useState and useEffect hooks\n- Context API\n- State management patterns\n- Performance optimization\n\nBuild a counter app and todo list with state management.",
+          "lesson_order": 4
+        },
+        {
+          "title": "Working with APIs",
+          "content": "Connecting to backend services:\n\n- Fetch and Axios\n- Handling asynchronous operations\n- Displaying API data\n- Error handling\n\nCreate an app that displays data from a public API.",
+          "lesson_order": 5
+        },
+        {
+          "title": "Project: Build a Complete App",
+          "content": "Final project:\n\n- App planning and design\n- Implementation\n- Testing on devices\n- Preparing for deployment\n\nVideo: https://www.youtube.com/watch?v=example15\n\nDevelop a full-featured mobile application.",
+          "lesson_order": 6
+        }
+      ]
+    }
+  ]
+}

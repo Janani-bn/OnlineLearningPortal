@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - Learning Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Learning Portal</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link active">My Courses</a>
+                <span id="userNameDisplay" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>My Enrolled Courses</h1>
+            <p>Track your progress and continue learning</p>
+        </div>
+
+        <div id="loadingMessage" class="loading">Loading your courses...</div>
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="coursesContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('userNameDisplay').textContent = `Hello, ${user.name}`;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        async function loadMyCourses() {
+            const loadingDiv = document.getElementById('loadingMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            const container = document.getElementById('coursesContainer');
+
+            try {
+                const response = await fetch(`${API_URL}/my-courses`, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to load courses');
+                }
+
+                const data = await response.json();
+                loadingDiv.style.display = 'none';
+
+                if (data.courses.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>You haven't enrolled in any courses yet</h3>
+                            <p>Browse our course catalog to get started!</p>
+                            <a href="index.html" class="btn btn-primary">Browse Courses</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = data.courses.map(course => {
+                    const progressPercent = course.progress || 0;
+                    const isCompleted = progressPercent === 100;
+
+                    return `
+                        <div class="my-course-card">
+                            <div class="course-info">
+                                <h3>${escapeHtml(course.title)}</h3>
+                                <p class="course-instructor">👨‍🏫 ${escapeHtml(course.instructor)}</p>
+                                <p class="course-stats">
+                                    ${course.completed_lessons} of ${course.total_lessons} lessons completed
+                                </p>
+                            </div>
+                            <div class="course-progress">
+                                <div class="progress-info">
+                                    <span>Progress</span>
+                                    <span class="progress-percent">${progressPercent.toFixed(0)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                                </div>
+                                ${isCompleted ?
+                                    '<span class="completion-badge">✓ Completed</span>' :
+                                    `<a href="lesson.html?course=${course.id}" class="btn btn-primary">Continue Learning</a>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                errorDiv.textContent = 'Failed to load your courses. Please try again.';
+            }
+        }
+
+        loadMyCourses();
+    </script>
+</body>
+</html>

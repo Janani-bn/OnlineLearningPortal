@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson - Learning Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Learning Portal</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link">My Courses</a>
+                <span id="userNameDisplay" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="loadingMessage" class="loading">Loading lesson...</div>
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <div id="lessonContent" style="display: none;">
+            <div class="breadcrumb">
+                <a href="dashboard.html">My Courses</a> / <span id="lessonTitle"></span>
+            </div>
+
+            <div class="lesson-header">
+                <h1 id="lessonTitleMain"></h1>
+                <span id="completionBadge" class="completion-badge" style="display: none;">✓ Completed</span>
+            </div>
+
+            <div class="lesson-body">
+                <div id="lessonContentText"></div>
+            </div>
+
+            <div class="lesson-actions">
+                <button id="prevBtn" class="btn btn-secondary" style="display: none;">← Previous Lesson</button>
+                <button id="completeBtn" class="btn btn-success">Mark as Complete</button>
+                <button id="nextBtn" class="btn btn-primary" style="display: none;">Next Lesson →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('userNameDisplay').textContent = `Hello, ${user.name}`;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let courseId = urlParams.get('course');
+        let lessonId = urlParams.get('id');
+        let currentLesson = null;
+
+        async function getFirstLessonOfCourse(courseId) {
+            const response = await fetch(`${API_URL}/courses/${courseId}`, {
+                credentials: 'include'
+            });
+
+            if (!response.ok) throw new Error('Failed to load course');
+
+            const data = await response.json();
+            if (data.course.lessons && data.course.lessons.length > 0) {
+                return data.course.lessons[0].id;
+            }
+            throw new Error('No lessons found in this course');
+        }
+
+        async function loadLesson() {
+            const loadingDiv = document.getElementById('loadingMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            const contentDiv = document.getElementById('lessonContent');
+
+            try {
+                if (!lessonId && courseId) {
+                    lessonId = await getFirstLessonOfCourse(courseId);
+                    window.history.replaceState(null, '', `?id=${lessonId}`);
+                }
+
+                if (!lessonId) {
+                    throw new Error('No lesson specified');
+                }
+
+                const response = await fetch(`${API_URL}/lessons/${lessonId}`, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to load lesson');
+                }
+
+                const data = await response.json();
+                currentLesson = data.lesson;
+
+                loadingDiv.style.display = 'none';
+                contentDiv.style.display = 'block';
+
+                document.getElementById('lessonTitle').textContent = currentLesson.title;
+                document.getElementById('lessonTitleMain').textContent = currentLesson.title;
+
+                const contentText = currentLesson.content.split('\n').map(line => {
+                    if (line.trim() === '') return '<br>';
+                    if (line.startsWith('Video:')) {
+                        const url = line.replace('Video:', '').trim();
+                        return `<p><strong>📹 Video:</strong> <a href="${escapeHtml(url)}" target="_blank">${escapeHtml(url)}</a></p>`;
+                    }
+                    return `<p>${escapeHtml(line)}</p>`;
+                }).join('');
+
+                document.getElementById('lessonContentText').innerHTML = contentText;
+
+                const completionBadge = document.getElementById('completionBadge');
+                const completeBtn = document.getElementById('completeBtn');
+
+                if (currentLesson.completed) {
+                    completionBadge.style.display = 'inline-block';
+                    completeBtn.textContent = 'Completed ✓';
+                    completeBtn.disabled = true;
+                } else {
+                    completionBadge.style.display = 'none';
+                    completeBtn.textContent = 'Mark as Complete';
+                    completeBtn.disabled = false;
+                }
+
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+
+                if (currentLesson.prev_lesson_id) {
+                    prevBtn.style.display = 'inline-block';
+                    prevBtn.onclick = () => {
+                        window.location.href = `lesson.html?id=${currentLesson.prev_lesson_id}`;
+                    };
+                } else {
+                    prevBtn.style.display = 'none';
+                }
+
+                if (currentLesson.next_lesson_id) {
+                    nextBtn.style.display = 'inline-block';
+                    nextBtn.onclick = () => {
+                        window.location.href = `lesson.html?id=${currentLesson.next_lesson_id}`;
+                    };
+                } else {
+                    nextBtn.style.display = 'none';
+                }
+
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                errorDiv.textContent = error.message || 'Failed to load lesson. Please try again.';
+            }
+        }
+
+        document.getElementById('completeBtn').addEventListener('click', async () => {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            const completeBtn = document.getElementById('completeBtn');
+
+            errorDiv.textContent = '';
+            successDiv.textContent = '';
+
+            completeBtn.disabled = true;
+            const originalText = completeBtn.textContent;
+            completeBtn.textContent = 'Marking complete...';
+
+            try {
+                const response = await fetch(`${API_URL}/lessons/${lessonId}/complete`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    successDiv.textContent = 'Lesson marked as complete!';
+                    completeBtn.textContent = 'Completed ✓';
+                    document.getElementById('completionBadge').style.display = 'inline-block';
+
+                    setTimeout(() => {
+                        successDiv.textContent = '';
+                    }, 3000);
+                } else {
+                    errorDiv.textContent = data.error || 'Failed to mark lesson as complete';
+                    completeBtn.disabled = false;
+                    completeBtn.textContent = originalText;
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error. Please try again.';
+                completeBtn.disabled = false;
+                completeBtn.textContent = originalText;
+            }
+        });
+
+        loadLesson();
+    </script>
+</body>
+</html>

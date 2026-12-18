@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Portal - Course Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>Learning Portal</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Courses</a>
+                <a href="dashboard.html" class="nav-link">My Courses</a>
+                <span id="userNameDisplay" class="user-name"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Explore Our Courses</h1>
+            <p>Start your learning journey with our comprehensive course catalog</p>
+        </div>
+
+        <div id="loadingMessage" class="loading">Loading courses...</div>
+        <div id="errorMessage" class="error-message"></div>
+
+        <div id="coursesContainer" class="courses-grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('userNameDisplay').textContent = `Hello, ${user.name}`;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        async function loadCourses() {
+            const loadingDiv = document.getElementById('loadingMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            const container = document.getElementById('coursesContainer');
+
+            try {
+                const response = await fetch(`${API_URL}/courses`, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to load courses');
+                }
+
+                const data = await response.json();
+                loadingDiv.style.display = 'none';
+
+                if (data.courses.length === 0) {
+                    container.innerHTML = '<p>No courses available yet.</p>';
+                    return;
+                }
+
+                container.innerHTML = data.courses.map(course => `
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>${escapeHtml(course.title)}</h3>
+                            <span class="course-duration">${escapeHtml(course.duration)}</span>
+                        </div>
+                        <p class="course-description">${escapeHtml(course.description)}</p>
+                        <div class="course-footer">
+                            <span class="course-instructor">👨‍🏫 ${escapeHtml(course.instructor)}</span>
+                            <a href="course.html?id=${course.id}" class="btn btn-primary">View Course</a>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                loadingDiv.style.display = 'none';
+                errorDiv.textContent = 'Failed to load courses. Please try again.';
+            }
+        }
+
+        loadCourses();
+    </script>
+</body>
+</html>
